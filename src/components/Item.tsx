@@ -52,7 +52,7 @@ export const Item = ({
   return (
     <div className={cn('grid grid-cols-1 gap-3 sm:grid-cols-4 sm:gap-6', shortGutter ? 'mb-8' : 'mb-12')}>
       <div className="flex items-center gap-3 sm:col-span-1 sm:flex-wrap sm:content-start">
-        <p className="mr-auto text-lg font-semibold text-secondary sm:w-full sm:text-base sm:font-normal">{title}</p>
+        <p className="mr-auto text-lg/7 font-semibold text-secondary sm:w-full sm:text-base sm:font-normal">{title}</p>
         {months && <Months {...months} />}
         {hasImage && !bigImage && (
           <img alt={imageAlt} src={image.src} className="size-10 rounded-lg bg-white/10 object-cover sm:size-12" />
@@ -60,7 +60,7 @@ export const Item = ({
       </div>
       <div className="sm:col-span-3">
         {hasImage && bigImage && (
-          <a href={link?.href} target="_blank" rel="noreferrer" aria-hidden tabIndex={-1} className="!bg-none !p-0">
+          <a href={link?.href} target="_blank" rel="noreferrer" aria-hidden tabIndex={-1} className="bg-none p-0">
             <img
               alt={imageAlt}
               src={image.src}
@@ -85,7 +85,7 @@ export const Item = ({
         {hasDescription && (
           <div className="mb-6">
             {typeof description === 'string' ? (
-              <p className="text-pretty text-base">{description}</p>
+              <p className="text-base text-pretty">{description}</p>
             ) : (
               <div className="space-y-2">{description}</div>
             )}
