@@ -50,7 +50,13 @@ export const Item = ({
   const hasTags = tags && tags.length > 0;
 
   return (
-    <div className={cn('grid grid-cols-1 gap-3 sm:grid-cols-4 sm:gap-6', shortGutter ? 'mb-8' : 'mb-12')}>
+    <div
+      className={cn(
+        'grid grid-cols-1 gap-3 sm:grid-cols-4 sm:gap-6',
+        shortGutter ? 'mb-8' : 'mb-12',
+        !hasLink && 'sm:items-baseline',
+      )}
+    >
       <div className="flex items-center gap-3 sm:col-span-1 sm:flex-wrap sm:content-start">
         <p className="mr-auto text-lg/7 font-semibold text-secondary sm:w-full sm:text-base sm:font-normal">{title}</p>
         {months && <Months {...months} />}
@@ -73,14 +79,11 @@ export const Item = ({
         )}
 
         {hasLink && (
-          <a
-            className="mb-4 text-lg text-white hover:underline"
-            href={link.href}
-            target={isWebLink ? '_blank' : undefined}
-            rel="noreferrer"
-          >
-            {linkText}
-          </a>
+          <div className="mb-1 text-lg">
+            <a href={link.href} target={isWebLink ? '_blank' : undefined} rel="noreferrer">
+              {linkText}
+            </a>
+          </div>
         )}
         {hasDescription && (
           <div className="mb-6">

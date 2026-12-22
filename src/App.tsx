@@ -51,7 +51,7 @@ const App = () => {
       </About>
 
       <Collapse withTeaser expanded>
-        <h2 className="my-10 mt-14 leading-snug text-white">
+        <h2 className="mt-16 mb-8">
           <CollapseTrigger>Skills</CollapseTrigger>
         </h2>
         <CollapseContent>
@@ -94,7 +94,7 @@ const App = () => {
       </p>
 
       <Item
-        title="Jan 2025 - present"
+        title="Jan 2025 – present"
         months={{ from: '2025-01' }}
         link={{ href: 'https://www.parametrixinsurance.com', text: 'Cloud Engineer & Developer – Parametrix' }}
         description={
@@ -108,7 +108,7 @@ const App = () => {
         tags={['AWS', 'GCP', 'Azure', 'Kubernetes', 'Airflow', 'Python', 'NestJS', 'React', 'LangGraph']}
       />
       <Item
-        title="Oct 2023 - Jan 2025"
+        title="Oct 2023 – Jan 2025"
         months={{ from: '2023-10', to: '2025-01' }}
         link={{ href: 'https://github.com/delivops', text: 'Full Stack & DevOps Developer – Delivops' }}
         description={
@@ -123,7 +123,7 @@ const App = () => {
         tags={['Next.js', 'NestJS', 'K8s API', 'Terraform', 'AWS']}
       />
       <Item
-        title="May 2023 - present"
+        title="May 2023 – present"
         months={{ from: '2023-05' }}
         link={{ href: 'https://jonni.app', text: 'Full Stack Developer – Jonni (contract)' }}
         description={
@@ -136,7 +136,7 @@ const App = () => {
         tags={['AWS', 'Node.js', 'React', 'React Native', 'GraphQL']}
       />
       <Item
-        title="Apr 2021 - Oct 2023"
+        title="Apr 2021 – Oct 2023"
         months={{ from: '2021-04', to: '2023-10' }}
         link={{ href: 'https://rubybot.co.il', text: 'Full Stack Developer – Ruby AI' }}
         description="Developed AI bots for Telegram and WhatsApp, and a chat UI, using Python, Docker, and Next.js."
@@ -144,7 +144,7 @@ const App = () => {
         tags={['Python', 'Docker', 'Next.js']}
       />
       <Item
-        title="Feb 2021 - Aug 2023"
+        title="Feb 2021 – Aug 2023"
         months={{ from: '2021-02', to: '2023-08' }}
         link={{ href: 'https://yaizy.io', text: 'Developer & Leading Educator – Yaizy-Algorithmica' }}
         description={
@@ -193,15 +193,15 @@ const App = () => {
       <h2 className="mt-16 mb-8">Personal Projects</h2>
 
       <Item
-        title="2023 - ongoing"
+        title="2023 – present"
         link={{ href: 'https://sandwicheck.app', text: 'SandwiCheck App' }}
         image={{ src: '/sandwicheck.webp', width: 914, height: 802 }}
         description={
           <>
-            Full-stack MERN family meal planner
+            Full-stack MERN family meal planner.
             <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
-              <li>Implemented sandwich builder with dietary preferences and user management</li>
-              <li>Reduced deployment time by 90% with CI/CD using GitHub Actions and Docker</li>
+              <li>Implemented sandwich builder with dietary preferences and user management.</li>
+              <li>Reduced deployment time by 90% with CI/CD using GitHub Actions and Docker.</li>
             </ul>
           </>
         }
@@ -215,10 +215,10 @@ const App = () => {
         image={{ src: '/minecraft.webp', width: 1280, height: 907 }}
         description={
           <>
-            Vanilla JS tile map editor
+            Vanilla JS tile map editor.
             <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
-              <li>Map generation (Perlin/Simplex noise), tile editing, zoom</li>
-              <li>Built with a custom React-inspired engine</li>
+              <li>Map generation (Perlin/Simplex noise), tile editing, zoom.</li>
+              <li>Built with a custom React-inspired engine.</li>
             </ul>
           </>
         }
@@ -231,9 +231,9 @@ const App = () => {
         link={{ href: 'https://github.com/mbukh/Proxy-Crawler-Checker', text: 'Proxy Crawler & Checker' }}
         description={
           <>
-            Python CLI tool for finding anonymous proxy servers
+            Python CLI tool for finding anonymous proxy servers.
             <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
-              <li>Modular, configurable crawler (Selenium) with multithreading</li>
+              <li>Modular, configurable crawler (Selenium) with multithreading.</li>
             </ul>
           </>
         }
@@ -245,8 +245,8 @@ const App = () => {
         title="2023"
         link={{ href: 'https://mbukh-mini-crud-shop.netlify.app', text: 'Livero.Shop' }}
         image={{ src: '/livero.webp', width: 1280, height: 960 }}
-        description="React.js store with CRUD that combines a read-only API and localStorage for product and category mutations."
-        tags={['React.js', 'CRUD', 'REST API', 'localStorage']}
+        description="React store with CRUD that combines a read-only API and localStorage for product and category mutations."
+        tags={['React', 'CRUD', 'REST', 'localStorage']}
         bigImage
       />
 
@@ -256,10 +256,10 @@ const App = () => {
         image={{ src: '/roll-and-dice.webp', width: 1024, height: 768 }}
         description={
           <>
-            A roller coaster dice game built with vanilla JS/CSS
+            A roller coaster dice game built with vanilla JS/CSS.
             <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
-              <li>CSS animations, real-time generated SVG graphics</li>
-              <li>Designed with the MVC model in mind</li>
+              <li>CSS animations, real-time generated SVG graphics.</li>
+              <li>Designed with the MVC model in mind.</li>
             </ul>
           </>
         }
@@ -272,7 +272,7 @@ const App = () => {
         link={{ href: 'https://mbukh.github.io/Amazon-Page-Pixel-Perfecting/', text: 'Amazon Product Page' }}
         image={{ src: '/amazon.webp', width: 1024, height: 768 }}
         description="Responsive Amazon product page clone with zoom, dropdowns, and carousel."
-        tags={['HTML', 'CSS', 'JavaScript']}
+        tags={['HTML', 'CSS', 'JS']}
         bigImage
       />
 
@@ -282,39 +282,39 @@ const App = () => {
         image={{ src: '/marvel-vs-dc.webp', width: 800, height: 441 }}
         description={
           <>
-            A React.js heroes matching game
+            A React heroes matching game.
             <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
-              <li>Swipe superheroes and supervillains with mouse or keyboard</li>
-              <li>Enjoyable animations, image preloading, and event debouncing</li>
+              <li>Swipe superheroes and supervillains with mouse or keyboard.</li>
+              <li>Enjoyable animations, image preloading, and event debouncing.</li>
             </ul>
           </>
         }
-        tags={['React.js', 'CSS', 'Animations']}
+        tags={['React', 'CSS', 'Animations']}
         bigImage
       />
 
       <h2 className="mt-16 mb-8">Education</h2>
 
       <Item
-        title="2022 - 2023"
+        title="2022 – 2023"
         link={{ href: 'https://appleseeds.org.il/en/en-home/', text: 'Appleseeds Bootcamp' }}
         description="Full Stack Advanced Course (completed with excellence)"
         shortGutter
       />
       <Item
-        title="2006 - 2007"
+        title="2006 – 2007"
         link={{ href: 'https://onu.edu.ua/en/', text: 'Odesa I. I. Mechnikov National University' }}
         description="M.Sc. in Network Security"
         shortGutter
       />
       <Item
-        title="2002 - 2006"
+        title="2002 – 2006"
         link={{ href: 'https://onu.edu.ua/en/', text: 'Odesa I. I. Mechnikov National University' }}
         description="B.Sc. in Computer Science"
         shortGutter
       />
       <Item
-        title="2017 - 2021"
+        title="2017 – 2021"
         link={{ href: 'https://www.hac.ac.il/en/', text: 'Hadassah Academic College' }}
         description="B.A. in Photographic Communication"
         shortGutter
