@@ -6,7 +6,7 @@ export default {
       fontFamily: {
         sans: [
           'SF Pro',
-          'Inter',
+          'Inter Variable',
           '-apple-system',
           'BlinkMacSystemFont',
           'Segoe UI',

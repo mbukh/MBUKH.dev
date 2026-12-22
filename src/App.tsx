@@ -187,7 +187,7 @@ const App = () => {
       <Item
         title="2023 - ongoing"
         link={{ href: 'https://sandwicheck.app', text: 'SandwiCheck App' }}
-        image={{ src: '/sandwicheck.jpeg' }}
+        image={{ src: '/sandwicheck.webp', width: 914, height: 802 }}
         description={
           <>
             Full-stack MERN family meal planner
@@ -204,7 +204,7 @@ const App = () => {
       <Item
         title="2023"
         link={{ href: 'https://mbukh.github.io/Minecraft-2.5D/game.html', text: 'Minecraft 2.5D' }}
-        image={{ src: '/minecraft.jpeg' }}
+        image={{ src: '/minecraft.webp', width: 1280, height: 907 }}
         description={
           <>
             Vanilla JS tile map editor
@@ -236,7 +236,7 @@ const App = () => {
       <Item
         title="2023"
         link={{ href: 'https://mbukh-mini-crud-shop.netlify.app', text: 'Livero.Shop' }}
-        image={{ src: '/livero.jpg' }}
+        image={{ src: '/livero.webp', width: 1280, height: 960 }}
         description="React.js store with CRUD that combines a read-only API and localStorage for product and category mutations."
         tags={['React.js', 'CRUD', 'REST API', 'localStorage']}
         bigImage
@@ -245,7 +245,7 @@ const App = () => {
       <Item
         title="2023"
         link={{ href: 'https://mbukh.github.io/Roll-and-Dice-Animation-Game/', text: 'Roll and Dice Animation Game' }}
-        image={{ src: 'roll-and-dice.jpg' }}
+        image={{ src: '/roll-and-dice.webp', width: 1024, height: 768 }}
         description={
           <>
             A roller coaster dice game built with vanilla JS/CSS
@@ -262,7 +262,7 @@ const App = () => {
       <Item
         title="2023"
         link={{ href: 'https://mbukh.github.io/Amazon-Page-Pixel-Perfecting/', text: 'Amazon Product Page' }}
-        image={{ src: 'amazon.jpg' }}
+        image={{ src: '/amazon.webp', width: 1024, height: 768 }}
         description="Responsive Amazon product page clone with zoom, dropdowns, and carousel."
         tags={['HTML', 'CSS', 'JavaScript']}
         bigImage
@@ -271,7 +271,7 @@ const App = () => {
       <Item
         title="2023"
         link={{ href: 'https://mbukh.github.io/Marvel-vs-DC-Trivia-Game/', text: 'Marvel vs. DC Trivia Card Game' }}
-        image={{ src: '/marvel-vs-dc.jpg' }}
+        image={{ src: '/marvel-vs-dc.webp', width: 800, height: 441 }}
         description={
           <>
             A React.js heroes matching game

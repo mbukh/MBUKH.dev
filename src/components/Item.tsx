@@ -5,7 +5,7 @@ type ItemProps = {
   description?: React.ReactNode;
   tags?: string[];
   link?: { href: string; text: string };
-  image?: { src: string; alt?: string };
+  image?: { src: string; alt?: string; width?: number; height?: number };
   shortGutter?: boolean;
   bigImage?: boolean;
 };
@@ -23,6 +23,8 @@ type ItemProps = {
  * @param {Object} [props.image] - The image of the item. Optional.
  * @param {string} props.image.src - The source URL of the image.
  * @param {string} [props.image.alt] - The alt text of the image. Defaults to link text or title. Optional.
+ * @param {number} [props.image.width] - The natural width, so the browser reserves the space before loading. Optional.
+ * @param {number} [props.image.height] - The natural height. Optional.
  * @param {boolean} [props.shortGutter=false] - Whether to use the short gutter. Defaults to false.
  * @param {boolean} [props.bigImage=false] - Shows the image as a large linked preview instead of a small logo. Defaults to false.
  */
@@ -50,7 +52,14 @@ export const Item = ({ title, description, tags, link, image, shortGutter = fals
       <div className="sm:col-span-3">
         {hasImage && bigImage && (
           <a href={link?.href} target="_blank" rel="noreferrer" aria-hidden tabIndex={-1} className="!bg-none !p-0">
-            <img alt={imageAlt} src={image.src} className="mb-4 h-auto w-full rounded-lg sm:max-w-md" />
+            <img
+              alt={imageAlt}
+              src={image.src}
+              width={image.width}
+              height={image.height}
+              loading="lazy"
+              className="mb-4 h-auto w-full rounded-lg sm:max-w-md"
+            />
           </a>
         )}
 
