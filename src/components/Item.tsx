@@ -1,15 +1,13 @@
 import { cn } from '../utils/cn';
 import { Months } from './Months';
-import { PixelImage } from './PixelImage';
 
 type ItemProps = {
   title: string;
   description?: React.ReactNode;
   tags?: string[];
   link?: { href: string; text: string };
-  image?: { src: string; alt?: string; width?: number; height?: number };
+  image?: { src: string; alt?: string };
   shortGutter?: boolean;
-  bigImage?: boolean;
   months?: { from: string; to?: string };
 };
 
@@ -26,22 +24,10 @@ type ItemProps = {
  * @param {Object} [props.image] - The image of the item. Optional.
  * @param {string} props.image.src - The source URL of the image.
  * @param {string} [props.image.alt] - The alt text of the image. Defaults to link text or title. Optional.
- * @param {number} [props.image.width] - The natural width, so the browser reserves the space before loading. Optional.
- * @param {number} [props.image.height] - The natural height. Optional.
  * @param {boolean} [props.shortGutter=false] - Whether to use the short gutter. Defaults to false.
- * @param {boolean} [props.bigImage=false] - Shows the image as a large linked preview instead of a small logo. Defaults to false.
  * @param {Object} [props.months] - The first and last month (YYYY-MM) to draw as pixels. Optional.
  */
-export const Item = ({
-  title,
-  description,
-  tags,
-  link,
-  image,
-  shortGutter = false,
-  bigImage = false,
-  months,
-}: ItemProps) => {
+export const Item = ({ title, description, tags, link, image, shortGutter = false, months }: ItemProps) => {
   const hasImage = image && image.src.length > 0;
   const hasLink = link && link.href.length > 0 && link.text && link.text.length > 0;
   const imageAlt = image?.alt || link?.text || title;
@@ -61,24 +47,11 @@ export const Item = ({
       <div className="flex items-center gap-3 sm:col-span-1 sm:flex-wrap sm:content-start">
         <p className="mr-auto text-lg/7 font-semibold text-secondary sm:w-full sm:text-base sm:font-normal">{title}</p>
         {months && <Months {...months} />}
-        {hasImage && !bigImage && (
+        {hasImage && (
           <img alt={imageAlt} src={image.src} className="size-10 rounded-lg bg-white/10 object-cover sm:size-12" />
         )}
       </div>
       <div className="sm:col-span-3">
-        {hasImage && bigImage && (
-          <a href={link?.href} target="_blank" rel="noreferrer" aria-hidden tabIndex={-1} className="bg-none p-0">
-            <PixelImage
-              alt={imageAlt}
-              src={image.src}
-              width={image.width}
-              height={image.height}
-              loading="lazy"
-              className="mb-4 rounded-lg sm:max-w-md"
-            />
-          </a>
-        )}
-
         {hasLink && (
           <div className="mb-1 text-lg">
             <a href={link.href} target={isWebLink ? '_blank' : undefined} rel="noreferrer">

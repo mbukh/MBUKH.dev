@@ -46,9 +46,15 @@ export const PixelImage = ({ className, ...image }: React.ComponentProps<'img'>)
         ref={imageRef}
         onLoad={() => setIsLoaded(true)}
         onError={() => setStep(STEPS.length)}
-        className={cn('block h-auto w-full', !isSharp && 'opacity-0 print:opacity-100')}
+        className={cn('block size-full object-cover', !isSharp && 'opacity-0 print:opacity-100')}
       />
-      {!isSharp && <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full pixelated print:hidden" />}
+      {!isSharp && (
+        <canvas
+          ref={canvasRef}
+          aria-hidden
+          className="absolute inset-0 size-full object-cover pixelated print:hidden"
+        />
+      )}
     </span>
   );
 };
