@@ -7,13 +7,24 @@ import './index.css';
 
 const App = () => {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+    <main className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
       <Header />
 
       <Title iconUrl="/profile.png" title="Moshe Bukhman">
-        <p className="mb-2 text-xl text-secondary">Full Stack & DevOps Developer</p>
-        <p className="text-sm text-gray-400 opacity-70">Devoted father of two and husband.</p>
-        <p className="text-sm text-gray-400 opacity-40">
+        <p className="mb-2 text-xl text-secondary">Full Stack Developer & Cloud Engineer</p>
+        <p className="mb-3 flex flex-wrap gap-x-5">
+          <a className="py-1" href="mailto:mbukhman@gmail.com">
+            Email
+          </a>
+          <a className="py-1" href="https://github.com/mbukh" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          <a className="py-1" href="https://linkedin.com/in/mbukhman" target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+        </p>
+        <p className="text-sm text-gray-400 opacity-90">Devoted father of two and husband.</p>
+        <p className="text-sm text-gray-400 opacity-75">
           <a href="https://www.instagram.com/wheresmyfoodfrom_jerusalem/" target="_blank" rel="noreferrer">
             Photographer
           </a>
@@ -31,43 +42,42 @@ const App = () => {
 
       <About>
         <p className="text-pretty">
-          Hi, I'm Moshe. I am a results-driven software engineer with{' '}
-          <strong>{new Date().getFullYear() - 2019}+ years</strong> of experience delivering high-performance,{' '}
-          <strong>scalable</strong> solutions. Proven record in optimizing workflows and implementing cost-effective
-          strategies. Passionate <strong>problem-solver</strong> with expertise in{' '}
-          <strong>JavaScript/TypeScript</strong> and <strong>cloud</strong> technologies. <strong>Multilingual</strong>{' '}
-          communicator able to effectively collaborate with diverse teams.
+          Hi, I'm Moshe. I am a full-stack software and cloud engineer with{' '}
+          <strong>{new Date().getFullYear() - 2021}+ years</strong> of experience delivering <strong>scalable</strong>{' '}
+          solutions, optimizing workflows and reducing costs. <strong>Problem-solver</strong> with expertise in{' '}
+          <strong>TypeScript</strong>, <strong>Python</strong>, <strong>Bash</strong>, and <strong>cloud</strong> tech.{' '}
+          <strong>Multilingual</strong> communicator.
         </p>
       </About>
 
-      <Collapse withTeaser>
-        <CollapseTrigger>
-          <h2 className="my-10 mt-14 leading-snug text-white">Skills</h2>
-        </CollapseTrigger>
+      <Collapse withTeaser expanded>
+        <h2 className="my-10 mt-14 leading-snug text-white">
+          <CollapseTrigger>Skills</CollapseTrigger>
+        </h2>
         <CollapseContent>
           <Item
-            title="Core"
-            tags={['JS', 'TS', 'Node.js', 'Python', 'Bash', 'HTML', 'CSS', 'React', 'Next.js', 'NestJS', 'Express']}
+            title="Core & AI"
+            tags={['JS', 'TS', 'Node.js', 'Python', 'Bash', 'HTML', 'CSS', 'React', 'Next.js', 'NestJS', 'LangGraph']}
             shortGutter
           />
           <Item
             title="DevOps & Cloud"
-            tags={['AWS (EKS, Lambda)', 'Kubernetes', 'Docker', 'Terraform', 'ArgoCD', 'CI/CD pipelines']}
+            tags={['AWS', 'GCP', 'Azure', 'Kubernetes', 'Docker', 'Pulumi', 'ArgoCD', 'CI/CD pipelines', 'Airflow']}
             shortGutter
           />
           <Item
             title="Databases & APIs"
-            tags={['MongoDB', 'Firebase', 'DynamoDB', 'MySQL', 'PostgreSQL', 'NoSQL/SQL', 'GraphQL', 'RESTful']}
+            tags={['MongoDB', 'DynamoDB', 'MySQL', 'PostgreSQL', 'Firebase', 'NoSQL/SQL', 'GraphQL', 'REST']}
             shortGutter
           />
           <Item
             title="Frontend"
-            tags={['MUI', 'Shadcn', 'DataGrids', 'Zustand', 'Context API', 'Responsive Design', 'SVG graphics']}
+            tags={['MUI', 'shadcn', 'Zustand', 'Context API', 'Responsive design', 'SVG graphics']}
             shortGutter
           />
           <Item
             title="Testing & Tools"
-            tags={['Jest', 'Vitest', 'Selenium', 'Puppeteer', 'Git', 'JIRA', 'GitLab', 'GitHub actions']}
+            tags={['Jest', 'Vitest', 'Selenium', 'Git', 'Jira', 'GitLab', 'GitHub Actions', 'Datadog', 'Auth0']}
             shortGutter
           />
           <Item
@@ -81,20 +91,27 @@ const App = () => {
       <h2 className="mb-8 mt-16">Work Experience</h2>
 
       <Item
-        title="Oct 2023 - present"
+        title="Jan 2025 - present"
+        link={{ href: 'https://www.parametrixinsurance.com', text: 'Cloud Engineer & Developer – Parametrix' }}
+        description={
+          <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
+            <li>Improved VM startup performance by 20% and reduced storage costs by 80%: AWS, GCP, Azure.</li>
+            <li>Optimized GKE clusters, achieving 50% higher performance while using 30% fewer resources.</li>
+            <li>Structured data pipelines and implemented in/out validation using Pydantic and AWS MWAA.</li>
+            <li>Implemented an AWS Bedrock AI agent with API (NestJS), UI (React), Auth0, and LangGraph.</li>
+          </ul>
+        }
+        tags={['AWS', 'GCP', 'Azure', 'Kubernetes', 'Airflow', 'Python', 'NestJS', 'React', 'LangGraph']}
+      />
+      <Item
+        title="Oct 2023 - Jan 2025"
         link={{ href: 'https://github.com/delivops', text: 'Full Stack & DevOps Developer – Delivops' }}
         description={
-          <ul className="list-inside list-none space-y-1">
-            <li>Architected scalable SAAS for deployment automation with Next.js, NestJS, K8s API.</li>
-            <li>Optimized AWS infrastructures with Terraform, reducing deployment times by 50%.</li>
-            <li>Implemented Kubernetes GPU sharing, cut costs by 30%, increased performance by x50.</li>
-            <li>
-              Developed{' '}
-              <a href="https://github.com/delivops/argocd-notifier" target="_blank" rel="noreferrer">
-                real-time deployment notifier
-              </a>{' '}
-              (NodeJS), enhancing customer satisfaction.
-            </li>
+          <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
+            <li>Architected SaaS for deployment automation with Next.js, NestJS, K8s API.</li>
+            <li>Optimized AWS infrastructure with Terraform, reducing deployment times by 50%.</li>
+            <li>Implemented Kubernetes GPU sharing, cutting costs by 30% and increasing performance by 50x.</li>
+            <li>Developed real-time deployment notifier in Node.js, enhancing customer satisfaction.</li>
           </ul>
         }
         image={{ src: '/delivops.png', alt: 'Delivops logo' }}
@@ -102,15 +119,20 @@ const App = () => {
       />
       <Item
         title="May 2023 - present"
-        link={{ href: 'https://jonni.app', text: 'Full Stack Developer – Jonni' }}
-        description="Engineered financial data imports and complex forms using AWS, Node.js, React, GraphQL."
+        link={{ href: 'https://jonni.app', text: 'Full Stack Developer – Jonni (contract)' }}
+        description={
+          <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
+            <li>Engineered financial data imports and complex forms using AWS, Node.js, React, and GraphQL.</li>
+            <li>Built full-stack features for a React Native app and AWS Lambda back-office system.</li>
+          </ul>
+        }
         image={{ src: '/jonni.svg', alt: 'Jonni logo' }}
-        tags={['AWS', 'Node.js', 'React', 'GraphQL']}
+        tags={['AWS', 'Node.js', 'React', 'React Native', 'GraphQL']}
       />
       <Item
         title="Apr 2021 - Oct 2023"
         link={{ href: 'https://rubybot.co.il', text: 'Full Stack Developer – Ruby AI' }}
-        description="Developed AI bots for Telegram/WhatsApp and chat UI using Python, Docker, Next.js."
+        description="Developed AI bots for Telegram and WhatsApp, and a chat UI, using Python, Docker, and Next.js."
         image={{ src: '/ruby.webp', alt: 'Rubybot logo' }}
         tags={['Python', 'Docker', 'Next.js']}
       />
@@ -118,13 +140,13 @@ const App = () => {
         title="Feb 2021 - Aug 2023"
         link={{ href: 'https://yaizy.io', text: 'Developer & Leading Educator – Yaizy-Algorithmica' }}
         description={
-          <ul className="list-inside list-none space-y-1">
-            <li>Automated student setups, reducing onboarding time by 80%.</li>
-            <li>Promoted to headmaster, innovated teaching methods.</li>
+          <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
+            <li>Automated student setup processes, reducing onboarding time by 80%.</li>
+            <li>Promoted to headmaster and improved teaching methods.</li>
           </ul>
         }
         image={{ src: '/yaizy.svg', alt: 'Yaizy logo' }}
-        tags={['Python', 'Docker', 'Next.js']}
+        tags={['Python', 'Lua']}
       />
       <Item
         title="Previous Experience"
@@ -140,7 +162,7 @@ const App = () => {
                 kucherenkoalexander.com
               </a>
               <br />
-              Automated video production, enhanced quality and speed.
+              Automated video production, enhancing quality and speed.
             </li>
             <li>
               <img alt="abp.biz logo" src="/abp.jpeg" className="my-2 me-2 inline-block h-6 w-auto" />
@@ -148,13 +170,13 @@ const App = () => {
                 abp.biz
               </a>
               <br />
-              Managed development of 40 websites, SEO, and CMS (PHP, C# .NET).
+              Managed development of 40 websites, SEO, and CMS using PHP and C# .NET.
             </li>
             <li>
               <img alt="DCom logo" src="/dcom.png" className="my-2 me-2 inline-block h-6 w-auto" />
               DCom
               <br />
-              Designed VOIP networks, established e-commerce platform, led customer support team.
+              Designed VOIP networks, established an e-commerce platform, led a tech-support team.
             </li>
           </ul>
         }
@@ -169,8 +191,8 @@ const App = () => {
         description={
           <>
             Full-stack MERN family meal planner
-            <ul className="list-inside list-none space-y-1">
-              <li>Implemented visual sandwich builder with dietary preferences, users management</li>
+            <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
+              <li>Implemented sandwich builder with dietary preferences and user management</li>
               <li>Reduced deployment time by 90% with CI/CD using GitHub Actions and Docker</li>
             </ul>
           </>
@@ -185,10 +207,10 @@ const App = () => {
         image={{ src: '/minecraft.jpeg' }}
         description={
           <>
-            Interactive vanilla JS tile map editor
-            <ul className="list-inside list-none space-y-1">
-              <li>Map generation (Perlin/Simplex Noise algorithms), tile editing, adjustable zoom</li>
-              <li>Made with a custom React-inspided engine</li>
+            Vanilla JS tile map editor
+            <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
+              <li>Map generation (Perlin/Simplex noise), tile editing, zoom</li>
+              <li>Built with a custom React-inspired engine</li>
             </ul>
           </>
         }
@@ -201,11 +223,9 @@ const App = () => {
         link={{ href: 'https://github.com/mbukh/Proxy-Crawler-Checker', text: 'Proxy Crawler & Checker' }}
         description={
           <>
-            An open-source Python CLI tool for finding proxy servers
-            <ul className="list-inside list-none space-y-1">
-              <li>Modularized and configurable crawler (Selenium)</li>
-              <li>Anonymous proxy detector</li>
-              <li>Multithreading</li>
+            Python CLI tool for finding anonymous proxy servers
+            <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
+              <li>Modular, configurable crawler (Selenium) with multithreading</li>
             </ul>
           </>
         }
@@ -215,14 +235,23 @@ const App = () => {
 
       <Item
         title="2023"
+        link={{ href: 'https://mbukh-mini-crud-shop.netlify.app', text: 'Livero.Shop' }}
+        image={{ src: '/livero.jpg' }}
+        description="React.js store with CRUD that combines a read-only API and localStorage for product and category mutations."
+        tags={['React.js', 'CRUD', 'REST API', 'localStorage']}
+        bigImage
+      />
+
+      <Item
+        title="2023"
         link={{ href: 'https://mbukh.github.io/Roll-and-Dice-Animation-Game/', text: 'Roll and Dice Animation Game' }}
         image={{ src: 'roll-and-dice.jpg' }}
         description={
           <>
-            A dice game built with vanilla JS/CSS
-            <ul className="list-inside list-none space-y-1">
-              <li>CSS animations, real-time generated SVG graphics.</li>
-              <li>Designed with the MVC model in mind.</li>
+            A roller coaster dice game built with vanilla JS/CSS
+            <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
+              <li>CSS animations, real-time generated SVG graphics</li>
+              <li>Designed with the MVC model in mind</li>
             </ul>
           </>
         }
@@ -232,21 +261,21 @@ const App = () => {
 
       <Item
         title="2023"
-        link={{ href: 'https://mbukh.github.io/Amazon-Page-Pixel-Perfecting/', text: 'Amazon Page Pixel-Perfecting' }}
+        link={{ href: 'https://mbukh.github.io/Amazon-Page-Pixel-Perfecting/', text: 'Amazon Product Page' }}
         image={{ src: 'amazon.jpg' }}
-        description="A pixel-perfect recreation of the Amazon page using, HTML, CSS and a bit of JavaScript."
-        tags={['HTML', 'CSS']}
+        description="Responsive Amazon product page clone with zoom, dropdowns, and carousel."
+        tags={['HTML', 'CSS', 'JavaScript']}
         bigImage
       />
 
       <Item
         title="2023"
-        link={{ href: 'https://marvel-vs-dc-cards.netlify.app', text: 'Marvel vs. DC Trivia Card Game' }}
+        link={{ href: 'https://mbukh.github.io/Marvel-vs-DC-Trivia-Game/', text: 'Marvel vs. DC Trivia Card Game' }}
         image={{ src: '/marvel-vs-dc.jpg' }}
         description={
           <>
-            A React.js Heroes matching game
-            <ul className="list-inside list-none space-y-1">
+            A React.js heroes matching game
+            <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
               <li>Swipe superheroes and supervillains with mouse or keyboard</li>
               <li>Enjoyable animations, image preloading, and event debouncing</li>
             </ul>
@@ -266,13 +295,13 @@ const App = () => {
       />
       <Item
         title="2006 - 2007"
-        link={{ href: 'https://onu.edu.ua/en/', text: 'Odesa I.I.Mechnikov National University' }}
-        description="M.Sc. in Network Security."
+        link={{ href: 'https://onu.edu.ua/en/', text: 'Odesa I. I. Mechnikov National University' }}
+        description="M.Sc. in Network Security"
         shortGutter
       />
       <Item
         title="2002 - 2006"
-        link={{ href: 'https://onu.edu.ua/en/', text: 'Odesa I.I.Mechnikov National University' }}
+        link={{ href: 'https://onu.edu.ua/en/', text: 'Odesa I. I. Mechnikov National University' }}
         description="B.Sc. in Computer Science"
         shortGutter
       />
@@ -285,12 +314,12 @@ const App = () => {
 
       <h2 className="mb-8 mt-16">Links</h2>
 
-      <Item title="Phone" description="053-5310485" shortGutter />
+      <Item title="Phone" link={{ href: 'tel:+972535310485', text: '053-5310485' }} shortGutter />
       <Item title="Email" link={{ href: 'mailto:mbukhman@gmail.com', text: 'mbukhman@gmail.com' }} shortGutter />
-      <Item title="Github" link={{ href: 'https://github.com/mbukh', text: '@mbukh' }} shortGutter />
-      <Item title="LinkedIn" link={{ href: 'https://linkedin.com/in/mbukhman', text: '@mbukhman' }} />
+      <Item title="GitHub" link={{ href: 'https://github.com/mbukh', text: '@mbukh' }} shortGutter />
+      <Item title="LinkedIn" link={{ href: 'https://linkedin.com/in/mbukhman', text: '@mbukhman' }} shortGutter />
       <Item title="Facebook" link={{ href: 'https://facebook.com/mbukhman', text: '@mbukhman' }} shortGutter />
-    </div>
+    </main>
   );
 };
 

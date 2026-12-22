@@ -4,6 +4,7 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -15,11 +16,10 @@
   a {
     @apply text-white hover:underline;
 
-    &[target='_blank']::after {
-      content: url('/arrow-link.svg');
-      padding-left: 0.1rem;
-      display: inline-block;
-      width: 1em;
+    /* A background keeps the arrow on the same line as the last word. */
+    &[target='_blank'] {
+      padding-right: 1.1em;
+      background: url('/arrow-link.svg') no-repeat right center;
     }
   }
 
