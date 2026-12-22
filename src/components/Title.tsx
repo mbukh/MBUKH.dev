@@ -1,12 +1,15 @@
 export const Title = ({ title, iconUrl, children }: { title: string; iconUrl: string; children?: React.ReactNode }) => {
   return (
-    <div className="mb-12 grid grid-cols-1 items-center gap-8 sm:grid-cols-4">
-      <div className="sm:col-span-1">
-        <div className="mx-auto max-w-[150px]">
-          <img alt={`${title} icon`} src={iconUrl} width={150} height={150} className="h-auto w-full rounded-full" />
-        </div>
-      </div>
-      <div className="sm:col-span-3">
+    <div className="mb-12 grid grid-cols-1 items-end gap-6 border-b border-white/20 sm:grid-cols-[auto_1fr] sm:gap-8 lg:gap-10">
+      {/* 64 real pixels: only multiples of 64 stay sharp. */}
+      <img
+        alt={`${title} icon`}
+        src={iconUrl}
+        width={256}
+        height={256}
+        className="pixelated order-last size-48 sm:order-first lg:size-64"
+      />
+      <div className="sm:pb-6 lg:pb-8">
         <h1 className="mb-2">{title}</h1>
         {children}
       </div>

@@ -1,4 +1,5 @@
 import { cn } from '../utils/cn';
+import { Months } from './Months';
 
 type ItemProps = {
   title: string;
@@ -8,6 +9,7 @@ type ItemProps = {
   image?: { src: string; alt?: string; width?: number; height?: number };
   shortGutter?: boolean;
   bigImage?: boolean;
+  months?: { from: string; to?: string };
 };
 
 /**
@@ -27,8 +29,18 @@ type ItemProps = {
  * @param {number} [props.image.height] - The natural height. Optional.
  * @param {boolean} [props.shortGutter=false] - Whether to use the short gutter. Defaults to false.
  * @param {boolean} [props.bigImage=false] - Shows the image as a large linked preview instead of a small logo. Defaults to false.
+ * @param {Object} [props.months] - The first and last month (YYYY-MM) to draw as pixels. Optional.
  */
-export const Item = ({ title, description, tags, link, image, shortGutter = false, bigImage = false }: ItemProps) => {
+export const Item = ({
+  title,
+  description,
+  tags,
+  link,
+  image,
+  shortGutter = false,
+  bigImage = false,
+  months,
+}: ItemProps) => {
   const hasImage = image && image.src.length > 0;
   const hasLink = link && link.href.length > 0 && link.text && link.text.length > 0;
   const imageAlt = image?.alt || link?.text || title;
@@ -39,14 +51,11 @@ export const Item = ({ title, description, tags, link, image, shortGutter = fals
 
   return (
     <div className={cn('grid grid-cols-1 gap-3 sm:grid-cols-4 sm:gap-6', shortGutter ? 'mb-8' : 'mb-12')}>
-      <div className="flex flex-row-reverse items-center justify-end gap-3 sm:col-span-1 sm:block">
-        <p className="text-lg font-semibold text-secondary sm:text-base sm:font-normal">{title}</p>
+      <div className="flex items-center gap-3 sm:col-span-1 sm:flex-wrap sm:content-start">
+        <p className="mr-auto text-lg font-semibold text-secondary sm:w-full sm:text-base sm:font-normal">{title}</p>
+        {months && <Months {...months} />}
         {hasImage && !bigImage && (
-          <img
-            alt={imageAlt}
-            src={image.src}
-            className="size-10 rounded-lg bg-white/10 object-cover sm:mt-3 sm:size-16"
-          />
+          <img alt={imageAlt} src={image.src} className="size-10 rounded-lg bg-white/10 object-cover sm:size-12" />
         )}
       </div>
       <div className="sm:col-span-3">
