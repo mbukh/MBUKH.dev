@@ -83,11 +83,9 @@ export const CollapseContent = ({ children }: { children: React.ReactNode }) => 
       <div
         onClick={() => !isOpen && setIsOpen(true)}
         className={cn(
-          'absolute bottom-0 h-0 w-full',
+          'absolute bottom-0 w-full',
           'bg-linear-to-b from-transparent via-transparent via-10% to-primary duration-300',
-          {
-            'h-28 cursor-pointer': withTeaser && !isOpen,
-          },
+          withTeaser && !isOpen ? 'h-28 cursor-pointer' : 'h-0',
           className,
         )}
       ></div>
