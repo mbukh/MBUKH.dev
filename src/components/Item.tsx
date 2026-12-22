@@ -64,7 +64,7 @@ export const Item = ({ title, description, tags, link, image, shortGutter = fals
             {typeof description === 'string' ? (
               <p className="text-base text-pretty">{description}</p>
             ) : (
-              <div className="space-y-2">{description}</div>
+              <div className="space-y-2 text-pretty">{description}</div>
             )}
           </div>
         )}
