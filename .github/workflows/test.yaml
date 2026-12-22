@@ -9,13 +9,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install and set up Bun
         uses: oven-sh/setup-bun@v2
 
       - name: Install packages
-        run: bun install
+        run: bun install --frozen-lockfile
+
+      - name: Lint
+        run: bunx eslint .
 
       - name: Run tests
         run: bun test
