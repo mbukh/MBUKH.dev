@@ -18,7 +18,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Lint
-        run: bunx eslint .
+        run: bunx biome ci --error-on-warnings
 
       - name: Run tests
         run: bun test

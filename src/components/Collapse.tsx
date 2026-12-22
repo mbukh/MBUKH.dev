@@ -7,6 +7,7 @@ const CollapseContext = createContext<{
   withTeaser: boolean;
 }>({
   isOpen: false,
+  // biome-ignore lint/suspicious/noEmptyBlockStatements: there is nothing to open outside a Collapse.
   setIsOpen: () => {},
   withTeaser: false,
 });

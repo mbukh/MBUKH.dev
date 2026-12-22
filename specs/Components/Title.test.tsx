@@ -9,7 +9,7 @@ describe('Title', () => {
     // Use waitFor to wait for the DOM to update
     await waitFor(() => {
       // Expect the counter to be 1
-      expect(screen.getByText('Moshe Bukhman').innerText).toEqual('Moshe Bukhman');
+      expect(screen.getByText('Moshe Bukhman').textContent).toEqual('Moshe Bukhman');
     });
   });
 });
