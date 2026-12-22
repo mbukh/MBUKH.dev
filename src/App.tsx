@@ -126,8 +126,8 @@ const App = () => {
         tags={['Next.js', 'NestJS', 'K8s API', 'Terraform', 'AWS']}
       />
       <Item
-        title="May 2023 – present"
-        months={{ from: '2023-05' }}
+        title="May 2023 – Apr 2025"
+        months={{ from: '2023-05', to: '2025-04' }}
         link={{ href: 'https://jonni.app', text: 'Full Stack Developer – Jonni (contract)' }}
         description={
           <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
