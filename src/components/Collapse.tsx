@@ -46,7 +46,12 @@ export const CollapseTrigger = ({
   }, [isOpen, setIsOpen, onChange]);
 
   return (
-    <button type="button" aria-expanded={isOpen} onClick={handleClick} className="flex items-center gap-3">
+    <button
+      type="button"
+      aria-expanded={isOpen}
+      onClick={handleClick}
+      className="flex cursor-pointer items-center gap-3"
+    >
       {children}
       <svg
         aria-hidden
@@ -68,7 +73,7 @@ export const CollapseContent = ({ children }: { children: React.ReactNode }) => 
   return (
     <div
       className={cn(
-        'overflow-hidden transition-all duration-300 ease-in-out relative',
+        'relative overflow-hidden transition-all duration-300 ease-in-out',
         { 'max-h-[75rem] opacity-100': isOpen },
         { 'max-h-24': withTeaser && !isOpen },
         { 'max-h-0': !isOpen && !withTeaser },
@@ -78,11 +83,9 @@ export const CollapseContent = ({ children }: { children: React.ReactNode }) => 
       <div
         onClick={() => !isOpen && setIsOpen(true)}
         className={cn(
-          'absolute bottom-0 h-0 w-full',
-          'bg-gradient-to-b from-transparent via-transparent via-10% to-primary transition-height duration-300',
-          {
-            'h-28 cursor-pointer': withTeaser && !isOpen,
-          },
+          'absolute bottom-0 w-full',
+          'bg-linear-to-b from-transparent via-transparent via-10% to-primary duration-300',
+          withTeaser && !isOpen ? 'h-28 cursor-pointer' : 'h-0',
           className,
         )}
       ></div>

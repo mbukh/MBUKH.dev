@@ -7,7 +7,7 @@ export const Title = ({ title, iconUrl, children }: { title: string; iconUrl: st
         src={iconUrl}
         width={256}
         height={256}
-        className="pixelated order-last size-48 sm:order-first lg:size-64"
+        className="order-last size-48 pixelated sm:order-first lg:size-64"
       />
       <div className="sm:pb-6 lg:pb-8">
         <h1 className="mb-2">{title}</h1>

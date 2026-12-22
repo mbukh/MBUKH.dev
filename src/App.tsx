@@ -88,7 +88,7 @@ const App = () => {
         </CollapseContent>
       </Collapse>
 
-      <h2 className="mb-2 mt-16">Work Experience</h2>
+      <h2 className="mt-16 mb-2">Work Experience</h2>
       <p aria-hidden className="mb-8 text-sm text-secondary">
         One square is one month, one row is one year, from 2021 until today.
       </p>
@@ -190,7 +190,7 @@ const App = () => {
         }
       />
 
-      <h2 className="mb-8 mt-16">Personal Projects</h2>
+      <h2 className="mt-16 mb-8">Personal Projects</h2>
 
       <Item
         title="2023 - ongoing"
@@ -293,7 +293,7 @@ const App = () => {
         bigImage
       />
 
-      <h2 className="mb-8 mt-16">Education</h2>
+      <h2 className="mt-16 mb-8">Education</h2>
 
       <Item
         title="2022 - 2023"
@@ -320,7 +320,7 @@ const App = () => {
         shortGutter
       />
 
-      <h2 className="mb-8 mt-16">Links</h2>
+      <h2 className="mt-16 mb-8">Links</h2>
 
       <Item title="Phone" link={{ href: 'tel:+972535310485', text: '053-5310485' }} shortGutter />
       <Item title="Email" link={{ href: 'mailto:mbukhman@gmail.com', text: 'mbukhman@gmail.com' }} shortGutter />
