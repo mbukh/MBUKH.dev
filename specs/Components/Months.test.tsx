@@ -5,8 +5,8 @@ import { Months } from '../../src/components/Months';
 const countSquares = (path: Element) => path.getAttribute('d')!.split('M').length - 1;
 
 const draw = (from: string, to?: string) => {
-  const [idle, worked] = render(<Months from={from} to={to} />).container.querySelectorAll('path');
-  return { idle: countSquares(idle), worked: countSquares(worked), workedPath: worked.getAttribute('d')! };
+  const [calendar, worked] = render(<Months from={from} to={to} />).container.querySelectorAll('path');
+  return { calendar: countSquares(calendar), worked: countSquares(worked), workedPath: worked.getAttribute('d')! };
 };
 
 describe('Months', () => {
@@ -18,11 +18,11 @@ describe('Months', () => {
   });
 
   test('counts both the first and the last month', () => {
-    const { idle, worked } = draw('2023-10', '2025-01');
+    const { calendar, worked } = draw('2023-10', '2025-01');
 
     expect(worked).toBe(16);
     // January 2021 to March 2026 is 63 months; later months are not drawn.
-    expect(idle).toBe(63 - 16);
+    expect(calendar).toBe(63);
   });
 
   test('runs an ongoing job up to the current month', () => {
