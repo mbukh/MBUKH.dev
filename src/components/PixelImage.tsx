@@ -13,7 +13,7 @@ const prefersStill = () => window.matchMedia('(prefers-reduced-motion: reduce)')
  *
  * @param {string} [props.className] - Sizes and places the picture, like on a plain image.
  */
-export const PixelImage = ({ className, ...image }: React.ComponentProps<'img'>) => {
+export const PixelImage = ({ alt, className, ...image }: React.ComponentProps<'img'> & { alt: string }) => {
   const [ref, view] = useFirstView<HTMLSpanElement>();
   const imageRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -43,6 +43,7 @@ export const PixelImage = ({ className, ...image }: React.ComponentProps<'img'>)
     <span ref={ref} className={cn('relative block overflow-hidden', className)}>
       <img
         {...image}
+        alt={alt}
         ref={imageRef}
         onLoad={() => setIsLoaded(true)}
         onError={() => setStep(STEPS.length)}

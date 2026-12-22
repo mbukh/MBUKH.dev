@@ -36,6 +36,7 @@ const PROMPT = [
 export const Project = ({ year, link, image, description, points, tags }: ProjectProps) => {
   return (
     <div className="mb-12 grid grid-cols-[8rem_1fr] gap-x-4 gap-y-2 text-pretty sm:grid-cols-[1fr_2fr] sm:grid-rows-[auto_1fr] sm:gap-x-6">
+      {/* biome-ignore lint/a11y/useAnchorContent: repeats the title link below, so screen readers should find only that one. */}
       <a
         href={link.href}
         target="_blank"
@@ -48,7 +49,7 @@ export const Project = ({ year, link, image, description, points, tags }: Projec
           <PixelImage alt={link.text} src={image} loading="lazy" className="aspect-4/3 rounded-lg" />
         ) : (
           <span className="grid aspect-4/3 place-items-center rounded-lg bg-white/7">
-            <svg viewBox="0 0 54 38" className="w-2/5 fill-shirt" shapeRendering="crispEdges">
+            <svg aria-hidden viewBox="0 0 54 38" className="w-2/5 fill-shirt" shapeRendering="crispEdges">
               <path d={PROMPT} />
             </svg>
           </span>

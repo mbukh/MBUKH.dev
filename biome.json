@@ -10,13 +10,6 @@
   "linter": {
     "domains": { "react": "recommended" },
     "rules": {
-      "a11y": {
-        "noStaticElementInteractions": "off",
-        "noSvgWithoutTitle": "off",
-        "useAltText": "off",
-        "useAnchorContent": "off",
-        "useKeyWithClickEvents": "off"
-      },
       "nursery": {
         "noTailwindConflictingClasses": "error",
         "noTailwindLegacyImportant": "error",
@@ -35,6 +28,7 @@
     }
   },
   "overrides": [
+    { "includes": ["public/**"], "linter": { "rules": { "a11y": { "noSvgWithoutTitle": "off" } } } },
     {
       "includes": ["specs/**"],
       "linter": {
