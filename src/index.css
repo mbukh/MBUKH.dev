@@ -34,20 +34,22 @@
     &[data-view] {
       --row: calc(round(down, var(--month) / 12, 1) * var(--step));
       --column: calc(mod(var(--month), 12) * var(--step));
+      /* One pixel out, so the clip never softens the outer squares. */
       clip-path: polygon(
-        0 0,
-        100% 0,
-        100% var(--row),
+        -1px -1px,
+        101% -1px,
+        101% var(--row),
         var(--column) var(--row),
         var(--column) calc(var(--row) + var(--step)),
-        0 calc(var(--row) + var(--step))
+        -1px calc(var(--row) + var(--step))
       );
     }
 
     /* The last square is this month, so it blinks only for the jobs that go on. */
     &[data-view='seen'] {
+      --month: var(--months);
       animation:
-        calendar calc(var(--months) * 14ms) steps(var(--months)) both,
+        calendar calc(var(--months) * 14ms) steps(var(--months)),
         this-month 500ms steps(1) calc(var(--months) * 14ms + 250ms) 3;
     }
   }
@@ -118,8 +120,8 @@
 }
 
 @keyframes calendar {
-  to {
-    --month: var(--months);
+  from {
+    --month: 0;
   }
 }
 
