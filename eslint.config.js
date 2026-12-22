@@ -24,7 +24,7 @@ export default tseslint.config(
     },
     settings: {
       tailwindcss: {
-        config: './tailwind.config.js',
+        config: import.meta.dirname + '/tailwind.config.js',
       },
     },
   },
