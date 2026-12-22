@@ -1,6 +1,5 @@
 import { About } from './components/About';
 import { Collapse, CollapseContent, CollapseTrigger } from './components/Collapse';
-import { Header } from './components/Header';
 import { Item } from './components/Item';
 import { Project } from './components/Project';
 import { Title } from './components/Title';
@@ -9,8 +8,6 @@ import './index.css';
 const App = () => {
   return (
     <main className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      <Header />
-
       <Title iconUrl="/portrait.png" title="Moshe Bukhman">
         <p className="mb-2 text-xl text-secondary">Full Stack Developer & Cloud Engineer</p>
         <p className="mb-3 flex flex-wrap gap-x-5">
