@@ -1,11 +1,10 @@
-import { createContext, useCallback, useContext, useState } from 'react';
+import { createContext, use, useState } from 'react';
 import { cn } from '../utils/cn';
 
 const CollapseContext = createContext<{
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
   withTeaser: boolean;
-  className?: string;
 }>({
   isOpen: false,
   setIsOpen: () => {},
@@ -16,40 +15,24 @@ export const Collapse = ({
   expanded = false,
   withTeaser = false,
   children,
-  className,
 }: {
   expanded?: boolean;
   withTeaser?: boolean;
   children: React.ReactNode;
-  className?: string;
 }) => {
-  const [isOpen, setIsOpen] = useState(expanded || false);
+  const [isOpen, setIsOpen] = useState(expanded);
 
-  return (
-    <CollapseContext.Provider value={{ isOpen, setIsOpen, withTeaser, className }}>{children}</CollapseContext.Provider>
-  );
+  return <CollapseContext value={{ isOpen, setIsOpen, withTeaser }}>{children}</CollapseContext>;
 };
 
-export const CollapseTrigger = ({
-  onChange,
-  children,
-}: {
-  onChange?: (newState: boolean) => void;
-  children: React.ReactNode;
-}) => {
-  const { isOpen, setIsOpen } = useContext(CollapseContext);
-
-  const handleClick = useCallback(() => {
-    const newState = !isOpen;
-    setIsOpen(newState);
-    onChange?.(newState);
-  }, [isOpen, setIsOpen, onChange]);
+export const CollapseTrigger = ({ children }: { children: React.ReactNode }) => {
+  const { isOpen, setIsOpen } = use(CollapseContext);
 
   return (
     <button
       type="button"
       aria-expanded={isOpen}
-      onClick={handleClick}
+      onClick={() => setIsOpen(!isOpen)}
       className="flex cursor-pointer items-center gap-3"
     >
       {children}
@@ -68,7 +51,7 @@ export const CollapseTrigger = ({
 };
 
 export const CollapseContent = ({ children }: { children: React.ReactNode }) => {
-  const { isOpen, withTeaser, setIsOpen, className } = useContext(CollapseContext);
+  const { isOpen, withTeaser, setIsOpen } = use(CollapseContext);
 
   return (
     <div
@@ -77,7 +60,6 @@ export const CollapseContent = ({ children }: { children: React.ReactNode }) => 
         { 'max-h-[75rem] opacity-100': isOpen },
         { 'max-h-24': withTeaser && !isOpen },
         { 'max-h-0': !isOpen && !withTeaser },
-        className,
       )}
     >
       <div
@@ -86,7 +68,6 @@ export const CollapseContent = ({ children }: { children: React.ReactNode }) => 
           'absolute bottom-0 w-full',
           'bg-linear-to-b from-transparent via-transparent via-10% to-primary duration-300',
           withTeaser && !isOpen ? 'h-28 cursor-pointer' : 'h-0',
-          className,
         )}
       ></div>
       {children}
