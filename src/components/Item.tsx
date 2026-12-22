@@ -24,32 +24,43 @@ type ItemProps = {
  * @param {string} props.image.src - The source URL of the image.
  * @param {string} [props.image.alt] - The alt text of the image. Defaults to link text or title. Optional.
  * @param {boolean} [props.shortGutter=false] - Whether to use the short gutter. Defaults to false.
- * @param {boolean} [props.bigImage=false] - Whether to use the big image. Defaults to false.
+ * @param {boolean} [props.bigImage=false] - Shows the image as a large linked preview instead of a small logo. Defaults to false.
  */
 export const Item = ({ title, description, tags, link, image, shortGutter = false, bigImage = false }: ItemProps) => {
   const hasImage = image && image.src.length > 0;
   const hasLink = link && link.href.length > 0 && link.text && link.text.length > 0;
   const imageAlt = image?.alt || link?.text || title;
   const linkText = link?.text;
+  const isWebLink = link?.href.startsWith('http');
   const hasDescription = description && (typeof description === 'string' ? description.length > 0 : true);
   const hasTags = tags && tags.length > 0;
 
   return (
-    <div className={cn('grid grid-cols-1 gap-6 sm:grid-cols-4', shortGutter ? 'mb-8' : 'mb-12')}>
-      <div className="sm:col-span-1">
+    <div className={cn('grid grid-cols-1 gap-3 sm:grid-cols-4 sm:gap-6', shortGutter ? 'mb-8' : 'mb-12')}>
+      <div className="flex flex-row-reverse items-center justify-end gap-3 sm:col-span-1 sm:block">
         <p className="text-lg font-semibold text-secondary sm:text-base sm:font-normal">{title}</p>
-      </div>
-      <div className="sm:col-span-3">
-        {hasImage && (
+        {hasImage && !bigImage && (
           <img
             alt={imageAlt}
             src={image.src}
-            className={cn('mb-6 h-auto w-full max-w-xs sm:max-w-sm', bigImage && 'sm:max-w-md')}
+            className="size-10 rounded-lg bg-white/10 object-cover sm:mt-3 sm:size-16"
           />
+        )}
+      </div>
+      <div className="sm:col-span-3">
+        {hasImage && bigImage && (
+          <a href={link?.href} target="_blank" rel="noreferrer" aria-hidden tabIndex={-1} className="!bg-none !p-0">
+            <img alt={imageAlt} src={image.src} className="mb-4 h-auto w-full rounded-lg sm:max-w-md" />
+          </a>
         )}
 
         {hasLink && (
-          <a className="mb-4 text-lg text-white hover:underline" href={link.href} target="_blank" rel="noreferrer">
+          <a
+            className="mb-4 text-lg text-white hover:underline"
+            href={link.href}
+            target={isWebLink ? '_blank' : undefined}
+            rel="noreferrer"
+          >
             {linkText}
           </a>
         )}
@@ -62,7 +73,7 @@ export const Item = ({ title, description, tags, link, image, shortGutter = fals
             )}
           </div>
         )}
-        {hasTags && <p className="text-sm text-secondary">{tags.join(' ∙ ')}</p>}
+        {hasTags && <p className="text-sm text-secondary">{tags.join('\u00a0∙ ')}</p>}
       </div>
     </div>
   );
