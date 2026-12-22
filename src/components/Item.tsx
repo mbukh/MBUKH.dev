@@ -1,5 +1,6 @@
 import { cn } from '../utils/cn';
 import { Months } from './Months';
+import { PixelImage } from './PixelImage';
 
 type ItemProps = {
   title: string;
@@ -67,13 +68,13 @@ export const Item = ({
       <div className="sm:col-span-3">
         {hasImage && bigImage && (
           <a href={link?.href} target="_blank" rel="noreferrer" aria-hidden tabIndex={-1} className="bg-none p-0">
-            <img
+            <PixelImage
               alt={imageAlt}
               src={image.src}
               width={image.width}
               height={image.height}
               loading="lazy"
-              className="mb-4 h-auto w-full rounded-lg sm:max-w-md"
+              className="mb-4 rounded-lg sm:max-w-md"
             />
           </a>
         )}
