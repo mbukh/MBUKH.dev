@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-empty-object-type */
 import { TestingLibraryMatchers } from '@testing-library/jest-dom/matchers';
 import 'bun:test';
 

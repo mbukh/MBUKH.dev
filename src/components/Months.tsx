@@ -31,13 +31,14 @@ export const Months = ({ from, to }: { from: string; to?: string }) => {
   const size = { width, height, viewBox: `0 0 ${width} ${height}`, shapeRendering: 'crispEdges' };
 
   return (
-    <span aria-hidden className="grid shrink-0 *:col-start-1 *:row-start-1">
-      <svg {...size}>
+    <span className="grid shrink-0 *:col-start-1 *:row-start-1">
+      <svg {...size} aria-hidden>
         <path className="fill-white/10" d={toPath(all)} />
       </svg>
       <svg
         {...size}
         ref={ref}
+        aria-hidden
         data-view={view}
         className="calendar"
         style={{ '--months': all.length, '--step': `${STEP}px` } as React.CSSProperties}

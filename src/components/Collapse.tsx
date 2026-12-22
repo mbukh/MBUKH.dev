@@ -7,6 +7,7 @@ const CollapseContext = createContext<{
   withTeaser: boolean;
 }>({
   isOpen: false,
+  // biome-ignore lint/suspicious/noEmptyBlockStatements: there is nothing to open outside a Collapse.
   setIsOpen: () => {},
   withTeaser: false,
 });
@@ -62,11 +63,13 @@ export const CollapseContent = ({ children }: { children: React.ReactNode }) => 
         { 'max-h-0': !isOpen && !withTeaser },
       )}
     >
+      {/* A larger click target; the trigger button does the same for keyboards and screen readers. */}
       <div
+        aria-hidden
         onClick={() => !isOpen && setIsOpen(true)}
         className={cn(
           'absolute bottom-0 w-full',
-          'bg-linear-to-b from-transparent via-transparent via-10% to-primary duration-300',
+          'bg-linear-to-b from-transparent via-transparent via-10% to-black duration-300',
           withTeaser && !isOpen ? 'h-28 cursor-pointer' : 'h-0',
         )}
       ></div>

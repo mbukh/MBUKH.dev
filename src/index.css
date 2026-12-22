@@ -9,9 +9,8 @@
   --text-base: clamp(16px, calc(1.56px + 1.56vw), 18px);
   --text-base--line-height: initial;
 
-  --background-color-primary: #000;
-  --text-color-primary: rgb(255 255 255 / 0.64);
-  --text-color-secondary: rgb(255 255 255 / 0.5);
+  --color-primary: rgb(255 255 255 / 0.64);
+  --color-secondary: rgb(255 255 255 / 0.5);
 
   /* The shirt in the pixel portrait. */
   --color-shirt: #88a9d8;
@@ -142,7 +141,7 @@
   }
 
   body {
-    @apply bg-primary text-primary font-sans text-base leading-relaxed;
+    @apply bg-black text-primary font-sans text-base leading-relaxed;
   }
 
   a {

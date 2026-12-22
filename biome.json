@@ -1,0 +1,42 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "assist": { "enabled": false },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  "javascript": { "formatter": { "quoteStyle": "single", "arrowParentheses": "asNeeded" } },
+  "css": { "parser": { "tailwindDirectives": true }, "formatter": { "quoteStyle": "single" } },
+  "yaml": { "formatter": { "quoteStyle": "single" } },
+  "tailwind": { "stylesheet": "src/index.css", "mergeFunctions": ["cn"] },
+  "linter": {
+    "domains": { "react": "recommended" },
+    "rules": {
+      "nursery": {
+        "noTailwindConflictingClasses": "error",
+        "noTailwindLegacyImportant": "error",
+        "noTailwindLegacyUtilities": "error",
+        "useReactCompiler": "error",
+        "useTailwindShorthandClasses": "error",
+        "useTailwindSortedClasses": { "level": "error", "fix": "safe" },
+        "useTailwindStaticClassStrings": "error",
+        "useTailwindVariablesShorthand": "error"
+      },
+      "style": {
+        "noNonNullAssertion": "off",
+        "useComponentExportOnlyModules": { "level": "error", "options": { "allowConstantExport": true } }
+      },
+      "suspicious": { "noEmptyBlockStatements": "error", "noVar": "error" }
+    }
+  },
+  "overrides": [
+    { "includes": ["public/**"], "linter": { "rules": { "a11y": { "noSvgWithoutTitle": "off" } } } },
+    {
+      "includes": ["specs/**"],
+      "linter": {
+        "rules": {
+          "style": { "useComponentExportOnlyModules": "off" },
+          "suspicious": { "noEmptyBlockStatements": "off" }
+        }
+      }
+    }
+  ]
+}
