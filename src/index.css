@@ -53,6 +53,70 @@
   }
 }
 
+/* The crafts in the intro act themselves out on hover and focus: a shutter, a recording light and two tapping feet. */
+@utility act-photo {
+  > span {
+    display: inline-block;
+    text-decoration: inherit;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:is(:hover, :focus-visible) > span {
+      animation: shutter 240ms steps(3);
+    }
+  }
+}
+
+@utility act-video {
+  @media (prefers-reduced-motion: no-preference) {
+    &:is(:hover, :focus-visible) {
+      animation: recording 600ms steps(1) 3;
+    }
+  }
+}
+
+@utility act-tap {
+  > span {
+    display: inline-block;
+    text-decoration: inherit;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:is(:hover, :focus-visible) > span {
+      animation: tap 260ms steps(1) 3;
+
+      &:last-child {
+        animation-delay: 130ms;
+      }
+    }
+  }
+}
+
+@keyframes shutter {
+  50% {
+    clip-path: inset(50% 0);
+  }
+}
+
+@keyframes recording {
+  0% {
+    background-image: radial-gradient(circle, #ff3b30 45%, transparent 50%);
+    background-size: 0.55em 0.55em;
+  }
+  50% {
+    background-image: none;
+  }
+}
+
+@keyframes tap {
+  0% {
+    transform: translateY(-0.2em);
+  }
+  50% {
+    transform: none;
+  }
+}
+
 @keyframes calendar {
   to {
     --month: var(--months);

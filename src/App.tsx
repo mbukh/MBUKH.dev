@@ -25,16 +25,21 @@ const App = () => {
         </p>
         <p>
           Devoted father of two and husband.{' '}
-          <a href="https://www.instagram.com/wheresmyfoodfrom_jerusalem/" target="_blank" rel="noreferrer">
-            Photographer
+          <a
+            className="act-photo"
+            href="https://www.instagram.com/wheresmyfoodfrom_jerusalem/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>Photographer</span>
           </a>
           ,{' '}
-          <a href="https://vimeo.com/moshebukhman" target="_blank" rel="noreferrer">
+          <a className="act-video" href="https://vimeo.com/moshebukhman" target="_blank" rel="noreferrer">
             videographer
           </a>
           , and{' '}
-          <a href="https://youtu.be/LHJWmi-sI0c" target="_blank" rel="noreferrer">
-            tap dancer
+          <a className="act-tap" href="https://youtu.be/LHJWmi-sI0c" target="_blank" rel="noreferrer">
+            <span>tap</span> <span>dancer</span>
           </a>
           .
         </p>
