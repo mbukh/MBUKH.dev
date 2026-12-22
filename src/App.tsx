@@ -10,7 +10,7 @@ const App = () => {
     <main className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
       <Header />
 
-      <Title iconUrl="/profile.png" title="Moshe Bukhman">
+      <Title iconUrl="/portrait.png" title="Moshe Bukhman">
         <p className="mb-2 text-xl text-secondary">Full Stack Developer & Cloud Engineer</p>
         <p className="mb-3 flex flex-wrap gap-x-5">
           <a className="py-1" href="mailto:mbukhman@gmail.com">
@@ -23,8 +23,8 @@ const App = () => {
             LinkedIn
           </a>
         </p>
-        <p className="text-sm text-gray-400 opacity-90">Devoted father of two and husband.</p>
-        <p className="text-sm text-gray-400 opacity-75">
+        <p>
+          Devoted father of two and husband.{' '}
           <a href="https://www.instagram.com/wheresmyfoodfrom_jerusalem/" target="_blank" rel="noreferrer">
             Photographer
           </a>
@@ -88,10 +88,14 @@ const App = () => {
         </CollapseContent>
       </Collapse>
 
-      <h2 className="mb-8 mt-16">Work Experience</h2>
+      <h2 className="mb-2 mt-16">Work Experience</h2>
+      <p aria-hidden className="mb-8 text-sm text-secondary">
+        One square is one month, one row is one year, from 2021 until today.
+      </p>
 
       <Item
         title="Jan 2025 - present"
+        months={{ from: '2025-01' }}
         link={{ href: 'https://www.parametrixinsurance.com', text: 'Cloud Engineer & Developer – Parametrix' }}
         description={
           <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
@@ -105,6 +109,7 @@ const App = () => {
       />
       <Item
         title="Oct 2023 - Jan 2025"
+        months={{ from: '2023-10', to: '2025-01' }}
         link={{ href: 'https://github.com/delivops', text: 'Full Stack & DevOps Developer – Delivops' }}
         description={
           <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
@@ -119,6 +124,7 @@ const App = () => {
       />
       <Item
         title="May 2023 - present"
+        months={{ from: '2023-05' }}
         link={{ href: 'https://jonni.app', text: 'Full Stack Developer – Jonni (contract)' }}
         description={
           <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
@@ -131,6 +137,7 @@ const App = () => {
       />
       <Item
         title="Apr 2021 - Oct 2023"
+        months={{ from: '2021-04', to: '2023-10' }}
         link={{ href: 'https://rubybot.co.il', text: 'Full Stack Developer – Ruby AI' }}
         description="Developed AI bots for Telegram and WhatsApp, and a chat UI, using Python, Docker, and Next.js."
         image={{ src: '/ruby.webp', alt: 'Rubybot logo' }}
@@ -138,6 +145,7 @@ const App = () => {
       />
       <Item
         title="Feb 2021 - Aug 2023"
+        months={{ from: '2021-02', to: '2023-08' }}
         link={{ href: 'https://yaizy.io', text: 'Developer & Leading Educator – Yaizy-Algorithmica' }}
         description={
           <ul className="list-outside space-y-1 pl-5 marker:text-secondary">

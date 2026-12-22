@@ -20,6 +20,10 @@ export default {
           'sans-serif',
         ],
       },
+      colors: {
+        // The shirt in the pixel portrait.
+        shirt: '#88a9d8',
+      },
       fontSize: {
         base: 'clamp(16px, calc(1.56px + 1.56vw), 18px)',
         title: 'clamp(18px, calc(3.71px + 3.81vw), 22px)',
