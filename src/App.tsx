@@ -108,6 +108,7 @@ const App = () => {
             <li>Implemented an AWS Bedrock AI agent with API (NestJS), UI (React), Auth0, and LangGraph.</li>
           </ul>
         }
+        image={{ src: '/parametrix.jpg', alt: 'Parametrix logo' }}
         tags={['AWS', 'GCP', 'Azure', 'Kubernetes', 'Airflow', 'Python', 'NestJS', 'React', 'LangGraph']}
       />
       <Item
