@@ -108,6 +108,7 @@ const App = () => {
             <li>Implemented an AWS Bedrock AI agent with API (NestJS), UI (React), Auth0, and LangGraph.</li>
           </ul>
         }
+        image={{ src: '/parametrix.jpg', alt: 'Parametrix logo' }}
         tags={['AWS', 'GCP', 'Azure', 'Kubernetes', 'Airflow', 'Python', 'NestJS', 'React', 'LangGraph']}
       />
       <Item
@@ -126,8 +127,8 @@ const App = () => {
         tags={['Next.js', 'NestJS', 'K8s API', 'Terraform', 'AWS']}
       />
       <Item
-        title="May 2023 – present"
-        months={{ from: '2023-05' }}
+        title="May 2023 – Apr 2025"
+        months={{ from: '2023-05', to: '2025-04' }}
         link={{ href: 'https://jonni.app', text: 'Full Stack Developer – Jonni (contract)' }}
         description={
           <ul className="list-outside space-y-1 pl-5 marker:text-secondary">
